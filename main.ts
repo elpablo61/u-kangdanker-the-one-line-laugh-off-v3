@@ -4,6 +4,12 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = readFileSync(join(here, "entry.txt"), "utf8");
+
+// Reject a trailing blank line so a stray empty line can never sneak in.
+if (/\r?\n[ \t]*\r?\n$/.test(raw)) {
+  throw new Error("entry.txt must not end with a blank line");
+}
+
 const line = raw.trim();
 
 if (line.length < 1 || line.length > 200) {
